@@ -112,7 +112,7 @@ class Folders
 
                     if ($err !== '') {
                         $statuses[] = (new Div())
-                            ->extra('style="display: none;"')
+                            ->style('display: none;')
                             ->items([
                                 (new Note())
                                     ->text($err),
