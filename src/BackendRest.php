@@ -215,7 +215,7 @@ class BackendRest
 
             $cache_dir = Path::real(DC_SC_CACHE_DIR, false);
             $cache_key = md5(Http::getHostFromURL($blog_host));
-            if ($cache_dir !== false
+            if ($cache_dir !== ''
                 && is_dir($cache_dir)
                 && is_readable($cache_dir)
             ) {

@@ -43,7 +43,7 @@ class TplPaths
 
         $rows = function () use ($paths, $document_root) {
             foreach ($paths as $path) {
-                $sub_path = Path::real($path, false);
+                $sub_path = Path::real($path);
                 if ($sub_path !== false) {
                     if (str_starts_with($sub_path, $document_root)) {
                         $sub_path = substr($sub_path, strlen($document_root));

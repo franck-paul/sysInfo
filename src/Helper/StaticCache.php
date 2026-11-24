@@ -63,7 +63,7 @@ class StaticCache
         }
 
         $sc_cache_dir = is_string($sc_cache_dir = DC_SC_CACHE_DIR) ? $sc_cache_dir : '';
-        $cache_dir    = Path::real($sc_cache_dir, false);
+        $cache_dir    = Path::real($sc_cache_dir);
         if ($cache_dir === false) {
             return (new Note())
                 ->text(__('Static cache directory does not exists'))

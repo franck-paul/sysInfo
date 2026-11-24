@@ -119,7 +119,7 @@ class CoreHelper
                     throw new Exception(__('Report empty'));
                 }
 
-                $path = Path::real(implode(DIRECTORY_SEPARATOR, [App::config()->cacheRoot(), My::id()]), false);
+                $path = Path::real(implode(DIRECTORY_SEPARATOR, [App::config()->cacheRoot(), My::id()]));
                 if ($path !== false) {
                     if (!is_dir($path)) {
                         Files::makeDir($path, true);

@@ -124,7 +124,7 @@ class Undigest
         ];
 
         // Add optional locales to ignored folders
-        $locales_folders = glob((string) Path::real(implode(DIRECTORY_SEPARATOR, [$root, 'locales', '*']), false), GLOB_ONLYDIR);
+        $locales_folders = glob((string) Path::real(implode(DIRECTORY_SEPARATOR, [$root, 'locales', '*'])), GLOB_ONLYDIR);
         if ($locales_folders !== false) {
             $keep_locales_folders = [
                 Path::real(implode(DIRECTORY_SEPARATOR, [$root, 'locales', 'en'])), // Keep in Makefile

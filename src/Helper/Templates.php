@@ -65,7 +65,7 @@ class Templates
         $stack = [];
         // Loop on template paths
         foreach ($paths as $path) {
-            $sub_path = (string) Path::real($path, false);
+            $sub_path = Path::real($path, false);
             if (str_starts_with($sub_path, $document_root)) {
                 $sub_path = substr($sub_path, strlen($document_root));
                 if (str_starts_with($sub_path, '/')) {
