@@ -17,13 +17,23 @@ namespace Dotclear\Plugin\sysInfo;
 
 use Autoloader;
 use Dotclear\App;
+use Dotclear\Database\Profiler;
 use Dotclear\Helper\Container\Container;
 use Dotclear\Helper\File\Files;
+use Dotclear\Helper\Html\Form\Btn;
+use Dotclear\Helper\Html\Form\Details;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Link;
 use Dotclear\Helper\Html\Form\Para;
 use Dotclear\Helper\Html\Form\Strong;
+use Dotclear\Helper\Html\Form\Summary;
+use Dotclear\Helper\Html\Form\Table;
+use Dotclear\Helper\Html\Form\Tbody;
+use Dotclear\Helper\Html\Form\Td;
 use Dotclear\Helper\Html\Form\Text;
+use Dotclear\Helper\Html\Form\Th;
+use Dotclear\Helper\Html\Form\Thead;
+use Dotclear\Helper\Html\Form\Tr;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 
@@ -59,6 +69,7 @@ class FrontendBehaviors
             && ($settings->getBool('public_debug_adminonly', false) ? static::checkAdminConnected() : true)
             && App::frontend()->context()->content_type === 'text/html'
         ) {
+            echo static::debugButton();
             echo static::debugInfo();
         }
 
@@ -105,6 +116,15 @@ class FrontendBehaviors
         $xdebug = ini_get('xdebug.mode');
 
         return $xdebug === false ? false : str_contains($xdebug, 'develop');
+    }
+
+    protected static function debugButton(): string
+    {
+        return (new Btn('debug-btn', 'ⓘ'))
+            ->title('Debug information')
+            ->popovertarget('debug')
+            ->class('debug-anchor')
+        ->render();
     }
 
     /**
@@ -191,11 +211,57 @@ class FrontendBehaviors
                 (new Strong((string) Container::getLoadsCount())),
             ]);
 
+        if (Profiler::isEnabled()) {
+            $items[] = (new Para())
+                ->items([
+                    (new Text(null, 'Database: queries = ')),
+                    (new Strong((string) Profiler::getCount())),
+                    (new Text(null, ' - duplicated = ')),
+                    (new Strong((string) Profiler::getDuplicatesCount())),
+                    (new Text(null, ' - time = ')),
+                    (new Strong(sprintf('%.1f ms', Profiler::getTime() * 1000.0))),
+                ]);
+
+            $rows = [];
+            foreach (array_slice(Profiler::getQueries(), 0, 50) as $query) {
+                $rows[] = (new Tr())
+                    ->cols([
+                        (new Td())->class('count')->text(sprintf('%.1f', $query['time'] * 1000.0)),
+                        (new Td())->class('count')->text((string) $query['count']),
+                        (new Td())->class('count')->text((string) $query['rows']),
+                        (new Td())->text(Html::escapeHTML($query['sql'])),
+                        (new Td())->text(Html::escapeHTML($query['origin'] === '' ? $query['caller'] : $query['origin'] . ' (' . $query['caller'] . ')')),
+                    ]);
+            }
+
+            if ($rows !== []) {
+                $items[] = (new Details())
+                    ->summary(new Summary('Database queries (50 slowest)'))
+                    ->items([
+                        (new Table())
+                            ->thead((new Thead())
+                                ->rows([
+                                    (new Tr())
+                                        ->cols([
+                                            (new Th())->class('debug')->text('ms'),
+                                            (new Th())->class('debug')->text('Calls'),
+                                            (new Th())->class('debug')->text('Rows'),
+                                            (new Th())->class('debug')->text('Query'),
+                                            (new Th())->class('debug')->text('From'),
+                                        ]),
+                                ]))
+                            ->tbody((new Tbody())
+                                ->rows($rows)),
+                    ]);
+            }
+        }
+
         return (new Div())
-            ->id('sysinfo_debug')
+            ->popover('hint')
+            ->id('debug')
             ->items([
                 (new Div())
-        ->items($items),
+                    ->items($items),
             ])
         ->render();
     }

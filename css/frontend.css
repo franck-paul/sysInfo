@@ -1,27 +1,66 @@
-#sysinfo_debug {
-  position: absolute;
-  inset-block-start: 0;
-  inline-size: 100%;
-  block-size: 0.4em;
-  color: #282828;
-  background-color: #ffd478;
-  font-size: small;
-  line-height: 1.125;
+:root {
+  --debug-btn-color: currentColor;
+  --debug-btn-background: transparent;
 
-  div {
-    display: none;
-  }
+  --debug-color: light-dark(#282828, #282828);
+  --debug-background: light-dark(#ffd478, #ffd478);
+}
+
+#debug-btn {
+  position: absolute;
+  top: 0.25em;
+  left: 0.25em;
+  color: var(--debug-btn-color);
+  background: var(--debug-btn-background);
+  border: none;
+  font-size: smaller;
+}
+
+.debug-anchor {
+  anchor-name: --debug-anchor;
+}
+
+#debug {
+  position: absolute;
+  position-anchor: --debug-anchor;
+  position-area: bottom;
+  inline-size: fit-content;
+  block-size: fit-content;
+  margin-block-start: 1em;
+  margin-block-end: 0;
+  margin-inline-start: 0.25em;
+  margin-inline-end: 0.5em;
+  padding-block-end: 0;
+  padding-inline-start: 1em;
+  padding-inline-end: 1em;
+  color: var(--debug-color);
+  background: var(--debug-background);
+  border: 2px solid;
+  font: var(--monospace, monospace);
+  font-size: small;
 
   p {
-    margin: 0.5em;
+    margin-block: initial;
   }
 
-  &:hover {
-    block-size: auto;
-    z-index: calc(infinity);
+  details {
+    color: var(--debug-color);
+    background: var(--debug-background);
 
-    div {
-      display: block;
+    summary {
+      color: var(--debug-color);
+      background: var(--debug-background);
+    }
+
+    thead {
+      height: 2em;
+    }
+
+    td {
+      line-height: initial;
+      border-width: 0 0 1px 0;
+      border-style: solid;
+      border-color: var(--debug-color);
     }
   }
 }
