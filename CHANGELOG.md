@@ -1,5 +1,10 @@
 # Changelog
 
+## 18.0 - 2026-11-29
+
+- DC 2.41+
+- Switch public debug info to popover button and add DB Profiler info if available
+
 ## 17.0 — 2026-11-08
 
 - DC 2.40+
