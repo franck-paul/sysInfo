@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\sysInfo\Helper;
@@ -136,6 +137,7 @@ class System
             'simpleXML' . (function_exists('simplexml_load_string') ? '' : ' ' . __('(missing)')),
             'domXML' . (function_exists('dom_import_simplexml') ? '' : ' ' . __('(missing)')),
             'SPL' . (function_exists('spl_classes') ? '' : ' ' . __('(missing)')),
+            'Intl' . (extension_loaded('intl') ? '' : ' ' . __('(missing)')),
         ];
 
         $tempdir = is_string($tempdir = realpath(sys_get_temp_dir())) ? $tempdir : '';
@@ -147,8 +149,7 @@ class System
                     ->items([
                         (new Note())
                             ->text($quotes[$q]),
-                    ]) :
-                    (new None()),
+                    ]) : (new None()),
                 (new Details())
                     ->open(true)
                     ->summary(new Summary(__('System info')))
@@ -164,7 +165,7 @@ class System
                                     ->separator(' ')
                                     ->items([
                                         (new Text(null, __('DB driver: ') . $toStrong(App::db()->con()->driver()))),
-                                        (new Text(null, __('version') . $toStrong(App::db()->con()->version()))),
+                                        (new Text(null, __('version') . ' ' . $toStrong(App::db()->con()->version()))),
                                         (new Text(null, sprintf(__('using <strong>%s</strong> syntax'), App::db()->con()->syntax()) . $getDbInfo())),
                                     ]),
                                 (new Li())
@@ -182,10 +183,10 @@ class System
                                     ->text('DIRECTORY_SEPARATOR: ' . $toStrong($toCode(DIRECTORY_SEPARATOR))),
                                 (new Li())
                                     ->text('PATH_SEPARATOR: ' . $toStrong($toCode(PATH_SEPARATOR))),
-                                session_id() !== false ?
-                                    (new Li())
-                                        ->text('session_id(): ' . $toStrong($toCode(session_id()))) :
-                                    (new None()),
+                                session_id() !== false
+                                    ? (new Li())
+                                    ->text('session_id(): ' . $toStrong($toCode(session_id())))
+                                    : (new None()),
                                 (new Li())
                                     ->text(__('Form nonce: ') . $toStrong($toCode(App::nonce()->getNonce()))),
                                 (new Li('sys_battery'))
@@ -250,10 +251,10 @@ class System
                                             ]),
                                         (new Li())
                                             ->text(__('PHP min: ') . $toStrong($php)),
-                                        isset($content['warning']) ?
-                                            (new Li())
-                                                ->text(__('Warning: ') . $toStrong($warning ? __('Yes') : __('No'))) :
-                                            (new None()),
+                                        isset($content['warning'])
+                                            ? (new Li())
+                                            ->text(__('Warning: ') . $toStrong($warning ? __('Yes') : __('No')))
+                                            : (new None()),
                                     ]),
                             ]);
                     }
@@ -320,7 +321,7 @@ class System
                 $update,
                 (new Div('attic')),
             ])
-        ->render();
+            ->render();
     }
 
     /**
