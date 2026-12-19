@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'System Information',
         'System Information',
         'Franck Paul',
-        '18.0',
+        '18.1',
         [
-            'date'     => '2026-11-29T12:07:50+0100',
+            'date'     => '2026-12-19T10:50:58+0100',
             'requires' => [
                 ['core', '2.41'],
                 ['TemplateHelper'],
